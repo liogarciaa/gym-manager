@@ -1,6 +1,7 @@
 using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using GymManager.Models;
 using GymManager.Data;
 namespace GymManager.Views
@@ -21,6 +22,16 @@ namespace GymManager.Views
             TxtTituloSocio.Text = $"Socio: {_socio.NombreCompleto}";
             CalcularFechaVencimiento(30);
             CargarPrecioCuotaConfigurado();
+        }
+
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter &&
+                Keyboard.Modifiers == ModifierKeys.None &&
+                FormKeyboardNavigation.MoveToNextInput(this))
+            {
+                e.Handled = true;
+            }
         }
 
         private void CargarPrecioCuotaConfigurado()

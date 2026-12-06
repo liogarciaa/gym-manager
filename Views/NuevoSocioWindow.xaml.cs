@@ -1,5 +1,6 @@
 using System;
 using System.Windows;
+using System.Windows.Input;
 using GymManager.Licensing;
 using GymManager.Models;
 
@@ -36,6 +37,16 @@ namespace GymManager.Views
                 TxtDni.Text = _socioExistente.Dni;
                 TxtTelefono.Text = _socioExistente.Telefono;
                 TxtCodigoAcceso.Text = _socioExistente.CodigoAcceso ?? string.Empty;
+            }
+        }
+
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter &&
+                Keyboard.Modifiers == ModifierKeys.None &&
+                FormKeyboardNavigation.MoveToNextInput(this))
+            {
+                e.Handled = true;
             }
         }
 

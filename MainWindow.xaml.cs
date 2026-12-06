@@ -18,6 +18,7 @@ namespace GymManager
         private readonly Stack<UserControl> _backHistory = new();
         private readonly Stack<UserControl> _forwardHistory = new();
         private bool _modoBuscarSocio;
+        private bool _abriendoPuertaManualmente;
 
         public MainWindow()
         {
@@ -226,7 +227,12 @@ namespace GymManager
 
         protected override void OnPreviewKeyDown(KeyEventArgs e)
         {
-            if (Keyboard.Modifiers == ModifierKeys.Alt && e.Key == Key.Left)
+            if (e.Key == Key.F1 && Keyboard.Modifiers == ModifierKeys.None)
+            {
+                e.Handled = true;
+                _ = AbrirPuertaManualmenteAsync();
+            }
+            else if (Keyboard.Modifiers == ModifierKeys.Alt && e.Key == Key.Left)
             {
                 GoBack();
                 e.Handled = true;
@@ -236,8 +242,45 @@ namespace GymManager
                 GoForward();
                 e.Handled = true;
             }
+            else if (e.Key == Key.Enter &&
+                     MainContent.Content is DependencyObject view &&
+                     view is not CheckInView &&
+                     FormKeyboardNavigation.MoveToNextInput(view))
+            {
+                e.Handled = true;
+            }
 
             base.OnPreviewKeyDown(e);
+        }
+
+        private async Task AbrirPuertaManualmenteAsync()
+        {
+            if (_abriendoPuertaManualmente) return;
+
+            if (!LicenseRuntime.HasFeature(LicenseFeatures.DoorController))
+            {
+                MessageBox.Show(this,
+                    "La apertura manual requiere una licencia con control de puerta habilitado.",
+                    "Control de puerta no disponible",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            _abriendoPuertaManualmente = true;
+            try
+            {
+                DoorControllerResult resultado = await ((App)Application.Current).DoorController.OpenDoorAsync();
+                MessageBox.Show(this,
+                    resultado.Success ? "Se envió la señal de apertura." : resultado.Message,
+                    resultado.Success ? "Puerta" : "No se pudo abrir la puerta",
+                    MessageBoxButton.OK,
+                    resultado.Success ? MessageBoxImage.Information : MessageBoxImage.Warning);
+            }
+            finally
+            {
+                _abriendoPuertaManualmente = false;
+            }
         }
 
         protected override void OnPreviewMouseDown(MouseButtonEventArgs e)

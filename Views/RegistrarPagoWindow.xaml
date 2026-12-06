@@ -10,7 +10,8 @@
         UseLayoutRounding="True"
         SnapsToDevicePixels="True"
         TextOptions.TextFormattingMode="Display"
-        TextOptions.TextRenderingMode="ClearType">
+        TextOptions.TextRenderingMode="ClearType"
+        PreviewKeyDown="Window_PreviewKeyDown">
 
 <Window.Resources>
         <Style x:Key="ModernCard" TargetType="Border">
@@ -252,6 +253,7 @@
                             IsCancel="True"/>
                     <Button Content="Confirmar Pago" 
                             Style="{StaticResource BtnSuccess}" 
+                            IsDefault="True"
                             Click="BtnConfirmar_Click"/>
                 </StackPanel>
             </Grid>
