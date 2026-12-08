@@ -25,7 +25,7 @@ Muchas PyMEs y centros deportivos sufren interrupciones operativas debido a caí
 ```mermaid
 flowchart LR
   Socio[Socio presenta llavero RFID 125 kHz] -->|El lector emula teclado y escribe UID + Enter| GymManager[GymManager WPF]
-  GymManager --> Licencia{Licencia NFC habilitada}
+  GymManager --> Licencia{Licencia RFID habilitada}
   Licencia -->|No| Rechazo[Acceso rechazado; no acciona el relé]
   Licencia -->|Sí| SQLite[Busca UID y valida socio, cuota y tolerancia en SQLite]
   SQLite --> AntiPassback{Socio activo y anti-passback aprobado}
@@ -42,7 +42,7 @@ flowchart LR
   Rechazo --> Alerta[Mensaje visual y alerta sonora; puerta sin pulso]
 ```
 
-El lector RFID de 125 kHz funciona como teclado: no se comunica directamente con GymManager mediante NFC. El Nano permanece conectado por USB y recibe las órdenes seriales `IDENTIFY?` y `OPEN`; el firmware limita cada activación del relé a 3 segundos. La cerradura utiliza una fuente propia de 12 V, conmutada por los contactos del relé según el tipo de pestillo. La salida desde adentro debe ser independiente de GymManager y de la PC.
+El lector RFID de 125 kHz funciona como teclado: no se comunica directamente con GymManager mediante RFID. El Nano permanece conectado por USB y recibe las órdenes seriales `IDENTIFY?` y `OPEN`; el firmware limita cada activación del relé a 3 segundos. La cerradura utiliza una fuente propia de 12 V, conmutada por los contactos del relé según el tipo de pestillo. La salida desde adentro debe ser independiente de GymManager y de la PC.
 
 La pantalla de cliente es opcional: se muestra automáticamente en el monitor secundario cuando la licencia incluye `customer-display` y Windows tiene las pantallas en modo Extender. La vista previa manual solo está disponible en compilaciones Debug.
 
@@ -57,7 +57,7 @@ El sistema implementa un modelo de **licencia permanente y ejecutable offline**,
 * **Firma Asimétrica (RSA / ECDSA):** 
   * Las licencias (`.gymlicense`) se firman digitalmente con una **clave privada** conservada exclusivamente en el perfil del emisor.
   * La aplicación compilada contiene únicamente la **clave pública** del proveedor, utilizada para verificar matemáticamente la integridad del archivo y la pertenencia a la PC cliente.
-* **Módulos Granulares de Permisos:** El archivo de licencia define las capacidades habilitadas para el cliente, como `nfc-access`, `door-controller`, `customer-display` y `workout-routines`. Un cliente puede actualizar sus permisos importando una nueva licencia firmada sin necesidad de reinstalar la aplicación ni alterar la base de datos.
+* **Módulos Granulares de Permisos:** El archivo de licencia define las capacidades habilitadas para el cliente, como `RFID-access`, `door-controller`, `customer-display` y `workout-routines`. Un cliente puede actualizar sus permisos importando una nueva licencia firmada sin necesidad de reinstalar la aplicación ni alterar la base de datos.
 * **Persistencia Aislada:** La licencia validada se almacena en `%LOCALAPPDATA%\GymManager\license.gymlicense`, manteniéndose intacta ante actualizaciones del sistema.
 
 ---
