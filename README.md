@@ -84,9 +84,7 @@ El editor de rutinas ofrece sugerencias offline de ejercicios comunes y recupera
 * https://liogarciaa.github.io/gym-manager/
 
 ## Sitio de servicios de desarrollo
-* Marca: Ventifai · Dominio previsto: https://ventifai.com.ar
-* Portada del servicio: [landing-page/index.html](landing-page/index.html)
-* Proyecto destacado GymManager: [landing-page/proyectos/gymmanager/index.html](landing-page/proyectos/gymmanager/index.html)
-* Este sitio es independiente de la demo, que sigue en `web-demo`.
+* Marca: Ventifai · Dominio: https://ventifai.com.ar
+
 
 ---
